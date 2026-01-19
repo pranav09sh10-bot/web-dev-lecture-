@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Delish for you | Food Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: white;
+      color: grey;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: white;
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid white;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: red ;
+    }
+
+    .logo span {
+      color: grey;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    nav ul li a {
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: blue;
+      transition: width 0.3s;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      padding: 3rem 0 2rem 0;
+    }
+
+    .hero-text {
+      flex: 1 1 280px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text h1 span {
+      color: red;
+    }
+
+    .hero-text p {
+      margin-bottom: 1.5rem;
+      max-width: 450px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      border-radius: 999px;
+      padding: 0.7rem 1.5rem;
+      border: 2px solid red;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: red;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: red;
+      border-color: red;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: red;
+    }
+
+    .btn-outline:hover {
+      background: pink;
+    }
+
+    .hero-image {
+      flex: 1 1 280px;
+      text-align: center;
+    }
+
+    .hero-image .plate {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%; #ffe8d2, #f0c49b);
+      position: relative;
+      background: radial-gradient(circle at 30% 30%,
+      margin: 0 auto;
+      box-shadow: 0 20px 40px ;
+      overflow: hidden;
+    }
+
+    /* Simple “food” shapes on plate */
+    .food-item {
+      position: absolute;
+      border-radius: 999px;
+    }
+
+    .food-item.burger {
+      width: 120px;
+      height: 70px;
+      background: red;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 6px 0 #a95428;
+    }
+
+    .food-item.burger::before,
+    .food-item.burger::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 999px;
+    }
+
+    .food-item.burger::before {
+      width: 130px;
+      height: 35px;
+      background: red;
+      top: -25px;
+    }
+
+    .food-item.burger::after {
+      width: 130px;
+      height: 22px;
+      background: #f1b25d;
+      bottom: -18px;
+    }
+
+    .food-item.leaf {
+      width: 70px;
+      height: 25px;
+      background: #4caf50;
+      top: 55px;
+      left: 35%;
+      transform: rotate(-12deg);
+    }
+
+    .food-item.tomato {
+      width: 40px;
+      height: 40px;
+      background: red;
+      top: 40px;
+      right: 30%;
+      border-radius: 50%;
+    }
+
+    .hero-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background:white;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-badge span {
+      font-weight: 700;
+      color: red;
+    }
+
+    /* SECTION TITLES */
+    .section-title {
+      text-align: center;
+      margin: 3rem 0 1rem 0;
+      font-size: 1.8rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: red;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    /* MENU SECTION */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 18px;
+      padding: 1.2rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .menu-card h3 {
+      margin-bottom: 0.4rem;
+      font-size: 1.1rem;
+    }
+
+    .menu-card p {
+      font-size: 0.9rem;
+      color: grey;
+      margin-bottom: 0.8rem;
+    }
+
+    .menu-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .price {
+      font-weight: 700;
+      color: orange;
+    }
+
+    .tag {
+      background: pink;
+      border-radius: 999px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: orange;
+    }
+
+    /* ABOUT SECTION */
+    .about {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+
+    .about-text {
+      flex: 1 1 260px;
+    }
+
+    .about-text p {
+      margin-bottom: 1rem;
+      color: grey;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .about-box {
+      background: white;
+      border-radius: 14px;
+      padding: 0.8rem 0.9rem;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .about-box strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: orange;
+    }
+
+    .about-image {
+      flex: 1 1 260px;
+      text-align: center;
+    }
+
+    .about-image-inner {
+      width: 260px;
+      height: 180px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #f7c598, #fbe4cc);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: rgb(19, 191, 200);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    /* CONTACT SECTION */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .contact-form,
+    .contact-info {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    .contact-form h3,
+    .contact-info h3 {
+      margin-bottom: 0.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.9rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid white;
+      font-size: 0.9rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: orange;
+      box-shadow: 0 0 0 2px pink;
+    }
+
+    .contact-info p {
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+      color: grey;
+    }
+
+    .contact-info strong {
+      color: orange;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid #eee;
+      padding: 1rem 0 1.5rem 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: grey;
+    }
+
+    footer span {
+      color: orange;
+      font-weight: 600;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+
+      .hero {
+        padding-top: 2rem;
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER / NAV -->
+  <header>
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">Delish<span> for you</span></div>
+        <nav>
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="hero">
+    <div class="container hero">
+      <div class="hero-text">
+        <h1>Fresh &amp; Tasty <span>Food</span> Delivered To You</h1>
+        <p>
+          Order from Delish Bites and enjoy handcrafted meals made with fresh ingredients,
+          delivered hot and fast right to your door.
+        </p>
+        <div class="btn-group">
+          <a href="#menu" class="btn-primary">View Menu</a>
+          <a href="#contact" class="btn-outline">Book a Table</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="plate">
+          <div class="hero-badge">
+          </div>
+          <div class="food-item burger"></div>
+          <div class="food-item leaf"></div>
+          <div class="food-item tomato"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section id="menu">
+    <div class="container">
+      <h2 class="section-title">Our Specials</h2>
+      <p class="section-subtitle">A small taste of what we serve every day.</p>
+
+      <div class="menu-grid">
+        <article class="menu-card">
+          <h3>Classic Cheeseburger</h3>
+          <p>Juicy beef patty, cheddar cheese, lettuce, tomato, and our secret sauce.</p>
+          <div class="menu-meta">
+            <span class="price">rs.100</span>
+            <span class="tag">Best Seller</span>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <h3> noodals</h3>
+          <p> noodals over fresh greens, cherry tomatoes, and vinaigrette.</p>
+          <div class="menu-meta">
+            <span class="price">rs.100</span>
+            <span class="tag">testy</span>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <h3>Margherita Pizza</h3>
+          <p>Thin crust pizza with mozzarella, tomatoes, basil, and olive oil.</p>
+          <div class="menu-meta">
+            <span class="price">rs.250</span>
+            <span class="tag">chizzy</span>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <h3>Veggie Wrap</h3>
+          <p>Mixed grilled veggies wrapped in a soft tortilla with hummus spread.</p>
+          <div class="menu-meta">
+            <span class="price">rs.100</span>
+            <span class="tag">Vegan</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Us</h2>
+      <p class="section-subtitle">Cooking with love, serving with joy.</p>
+
+      <div class="about">
+        <div class="about-text">
+          <p>
+            At Delish for you, we believe food should be comforting, colorful, and full of flavor.
+            Our chefs carefully select each ingredient to bring you the freshest meals in town.
+          </p>
+          <p>
+            Whether you're craving a quick lunch or planning a family dinner, we've got
+            something for everyone on the menu.
+          </p>
+          <div class="about-highlights">
+            <div class="about-box">
+              <strong>Fresh Ingredients</strong>
+              We source locally whenever possible.
+            </div>
+            <div class="about-box">
+              <strong>Fast Delivery</strong>
+              Hot meals delivered to your doorstep.
+            </div>
+            <div class="about-box">
+              <strong>Cozy Space</strong>
+              Enjoy a relaxed dine-in experience.
+            </div>
+            <div class="about-box">
+              <strong>Friendly Staff</strong>
+              Service with a genuine smile.
+            </div>
+          </div>
+        </div>
+
+        <div class="about-image">
+          <div class="about-image-inner">
+            Your Next Favorite Spot
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact &amp; Reservations</h2>
+      <p class="section-subtitle">Reach out to us for orders, events, or just to say hi!</p>
+
+      <div class="contact-wrapper">
+        <div class="contact-form">
+          <h3>Send us a message</h3>
+          <form>
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input id="name" type="text" placeholder="Enter your name" />
+            </div>
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input id="email" type="email" placeholder="example@mail.com" />
+            </div>
+            <div class="form-group">
+              <label for="message">Message / Reservation Details</label>
+              <textarea id="message" rows="4" placeholder="Write your message here"></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Submit</button>
+          </form>
+        </div>
+
+        <div class="contact-info">
+          <h3>Visit Us</h3>
+          <p><strong>Address:</strong> 123 Food Street,vijay nagar delhi</p>
+          <p><strong>Phone:</strong> +91 999999999</p>
+          <p><strong>Email:</strong> hello@gmail.com</p>
+          <br />
+          <p><strong>Opening Hours:</strong></p>
+          <p>Mon - Fri: 10:00 AM - 10:00 PM</p>
+          <p>Sat - Sun: 9:00 AM - 11:00 PM</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      © <span>Delish for you</span> 2025. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>

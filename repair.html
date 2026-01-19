@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Real Estate Listings</title>
+
+  <!-- Basic styling -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+    }
+
+    header {
+      background: #1e88e5;
+      color: white;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    /* Search bar */
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .search-bar input,
+    .search-bar select,
+    .search-bar button {
+      padding: 8px;
+      font-size: 14px;
+    }
+
+    .search-bar button {
+      border: none;
+      background: #1e88e5;
+      color: white;
+      cursor: pointer;
+    }
+
+    .search-bar button:hover {
+      background: #1565c0;
+    }
+
+    /* Property cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 12px 12px 16px;
+    }
+
+    .card-title {
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .card-location {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 8px;
+    }
+
+    .card-price {
+      font-size: 16px;
+      font-weight: bold;
+      color: #1e88e5;
+      margin-bottom: 8px;
+    }
+
+    .card-details {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 12px;
+    }
+
+    .card button {
+      padding: 8px;
+      width: 100%;
+      border: none;
+      background: #43a047;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      border-radius: 0 0 8px 8px;
+    }
+
+    .card button:hover {
+      background: #2e7d32;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Real Estate Listings</h1>
+    <p>Find your next home</p>
+  </header>
+
+  <div class="container">
+    <!-- Simple search/filter area -->
+    <div class="search-bar">
+      <input id="searchText" type="text" placeholder="Search by city or title..." />
+      <select id="minPrice">
+        <option value="0">Min Price</option>
+        <option value="100000">₹1,00,000</option>
+        <option value="200000">₹2,00,000</option>
+        <option value="500000">₹5,00,000</option>
+      </select>
+      <select id="maxPrice">
+        <option value="999999999">Max Price</option>
+        <option value="200000">₹2,00,000</option>
+        <option value="500000">₹5,00,000</option>
+        <option value="1000000">₹10,00,000</option>
+      </select>
+      <button onclick="filterProperties()">Filter</button>
+      <button onclick="resetFilter()">Reset</button>
+    </div>
+
+    <!-- Property cards -->
+    <div id="cards" class="cards">
+      <!-- Card 1 -->
+      <div class="card" data-title="Modern Apartment" data-city="Mumbai" data-price="500000">
+        <img src="https://images.pexels.com/photos/439391/pexels-photo-439391.jpeg" alt="Apartment" />
+        <div class="card-body">
+          <div class="card-title">Modern Apartment</div>
+          <div class="card-location">Mumbai, Maharashtra</div>
+          <div class="card-price">₹5,00,000</div>
+          <div class="card-details">2 BHK • 2 Bath • 900 sqft</div>
+          <button>View Details</button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card" data-title="Family House" data-city="Pune" data-price="300000">
+        <img src="https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg" alt="House" />
+        <div class="card-body">
+          <div class="card-title">Family House</div>
+          <div class="card-location">Pune, Maharashtra</div>
+          <div class="card-price">₹3,00,000</div>
+          <div class="card-details">3 BHK • 3 Bath • 1500 sqft</div>
+          <button>View Details</button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card" data-title="Luxury Villa" data-city="Bangalore" data-price="900000">
+        <img src="https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg" alt="Villa" />
+        <div class="card-body">
+          <div class="card-title">Luxury Villa</div>
+          <div class="card-location">Bangalore, Karnataka</div>
+          <div class="card-price">₹9,00,000</div>
+          <div class="card-details">4 BHK • 4 Bath • 2500 sqft</div>
+          <button>View Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Very simple JavaScript for filtering -->
+  <script>
+    function filterProperties() {
+      const text = document.getElementById('searchText').value.toLowerCase();
+      const minPrice = parseInt(document.getElementById('minPrice').value, 10);
+      const maxPrice = parseInt(document.getElementById('maxPrice').value, 10);
+
+      const cards = document.querySelectorAll('.card');
+
+      cards.forEach(card => {
+        const title = card.getAttribute('data-title').toLowerCase();
+        const city = card.getAttribute('data-city').toLowerCase();
+        const price = parseInt(card.getAttribute('data-price'), 10);
+
+        const matchesText =
+          title.includes(text) || city.includes(text) || text === '';
+        const matchesPrice = price >= minPrice && price <= maxPrice;
+
+        if (matchesText && matchesPrice) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function resetFilter() {
+      document.getElementById('searchText').value = '';
+      document.getElementById('minPrice').value = '0';
+      document.getElementById('maxPrice').value = '999999999';
+
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        card.style.display = 'flex';
+      });
+    }
+  </script>
+</body>
+</html>

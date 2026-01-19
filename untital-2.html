@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>YumNow – Food Delivery UI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: white;
+      --card: white;
+      --primary: orange;
+      --primary-soft: red;
+      --text-main: black;
+      --text-muted: grey;
+      --accent: green;
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 14px 30px rgba(4, 11, 27, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #ffe4d5, #f5f5f7);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95));
+      width: 100%;
+      max-width: 420px;
+      border-radius: 32px;
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.18);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 880px;
+    }
+
+    .app-header {
+      padding: 18px 18px 6px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff7043, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .header-text {
+      flex: 1;
+    }
+
+    .header-text small {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .header-text h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .location {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      background: rgba(148, 163, 184, 0.12);
+      border-radius: 999px;
+      padding: 3px 8px;
+    }
+
+    .location span.icon {
+      font-size: 14px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: grey;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    .icon-btn.primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* search banner */
+    .search-banner {
+      padding: 8px 18px 4px;
+    }
+
+    .search-card {
+      background: white;
+      border-radius: 24px;
+      padding: 14px 16px 16px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .search-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .search-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .search-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .search-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .eta-chip {
+      font-size: 11px;
+      background: grey;
+      color: var(--accent);
+      padding: 3px 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .search-graphic {
+      width: 72px;
+      height: 72px;
+      border-radius: 24px;
+      background: radial-gradient(circle at top left, #fed7aa, #ff7043);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      filter: drop-shadow(0 14px 30px red);
+
+    .search-input {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 16px;
+      background: white;
+      padding: 10px 12px;
+    }
+
+    .search-input input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .search-input input::placeholder {
+      color: whitesmoke;
+    }
+
+    .filter-chip {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.15);
+      cursor: pointer;
+    }
+
+    /* categories */
+    .categories {
+      padding: 10px 18px 4px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .section-link {
+      font-size: 12px;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .chip-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: white;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip span.icon {
+      font-size: 14px;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: transparent;
+      color: white;
+      box-shadow: 0 10px 25px rgba(248, 113, 113, 0.4);
+    }
+
+    /* restaurant list */
+    .content-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 18px 10px;
+      scrollbar-width: thin;
+    }
+
+    .restaurant-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 10px;
+      box-shadow: 0 10px 28px darkblue;
+    }
+
+    .restaurant-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fee2e2, #fecaca);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+
+    .badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fefce8;
+    }
+
+    .favorite-btn {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(6px);
+    }
+
+    .restaurant-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .restaurant-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .restaurant-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .restaurant-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      font-size: 10px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      color: #4b5563;
+    }
+
+    .tag.highlight {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent);
+    }
+
+    .restaurant-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      background: #fef9c3;
+      color: #854d0e;
+      border-radius: 999px;
+      padding: 3px 6px;
+    }
+
+    .price-time {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .add-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(248, 113, 113, 0.5);
+    }
+
+    /* bottom nav */
+    .bottom-nav {
+      padding: 6px 22px 18px;
+      background: rgba(255, 255, 255, 0.92);
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 9px;
+      color: #9ca3af;
+      cursor: pointer;
+    }
+
+    .nav-icon-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .nav-item.active .nav-icon-wrap {
+      background: var(--primary-soft);
+    }
+
+    @media (max-height: 720px) {
+      .app {
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- header -->
+    <header class="app-header">
+      <div class="avatar">Y</div>
+      <div class="header-text">
+        <small>Delivering to</small>
+        <h1>Hello, Alex 👋</h1>
+        <div class="location">
+          <span class="icon">📍</span>
+          <span>Home · 12 mins</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" title="Orders">🧾</button>
+        <button class="icon-btn primary" title="Profile">👤</button>
+      </div>
+    </header>
+
+    <!-- search banner -->
+    <section class="search-banner">
+      <div class="search-card">
+        <div class="search-top">
+          <div>
+            <div class="search-title">What are you craving today?</div>
+            <div class="search-subtitle">Order from top-rated restaurants around you.</div>
+            <div class="search-pill">
+              🔥 <span>30% OFF on first order</span>
+            </div>
+            <div class="eta-chip">
+              ⏱ <span>Under 25 mins</span>
+            </div>
+          </div>
+          <div class="search-graphic">🍔</div>
+        </div>
+        <div class="search-input">
+          <span>🔍</span>
+          <input type="text" placeholder="Search for dishes, restaurants, cuisines..." />
+          <div class="filter-chip">⚙️</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- categories -->
+    <section class="categories">
+      <div class="section-header">
+        <div class="section-title">Popular categories</div>
+        <div class="section-link">See all</div>
+      </div>
+      <div class="chip-row">
+        <button class="chip active">
+          <span class="icon">🍕</span> Pizza
+        </button>
+        <button class="chip">
+          <span class="icon">🍔</span> Burgers
+        </button>
+        <button class="chip">
+          <span class="icon">🍣</span> Sushi
+        </button>
+        <button class="chip">
+          <span class="icon">🥗</span> Healthy
+        </button>
+        <button class="chip">
+          <span class="icon">🥡</span> Chinese
+        </button>
+        <button class="chip">
+          <span class="icon">🧁</span> Desserts
+        </button>
+      </div>
+    </section>
+
+    <!-- restaurants scroll area -->
+    <main class="content-scroll">
+      <div class="section-header" style="margin-bottom: 8px;">
+        <div class="section-title">Featured near you</div>
+        <div class="section-link">View all</div>
+      </div>
+
+      <!-- card 1 -->
+      <article class="restaurant-card" data-category="pizza">
+        <div class="restaurant-thumb">
+          <span>🍕</span>
+          <span class="badge">TOP</span>
+          <button class="favorite-btn" type="button">♡</button>
+        </div>
+        <div class="restaurant-body">
+          <div>
+            <div class="restaurant-name">Napoli Woodfired Pizza</div>
+            <div class="restaurant-meta">Italian · Pizza · ₹₹</div>
+            <div class="restaurant-tags">
+              <span class="tag highlight">Free delivery</span>
+              <span class="tag">Buy 1 Get 1</span>
+              <span class="tag">Cheesy crust</span>
+            </div>
+          </div>
+          <div class="restaurant-footer">
+            <div>
+              <div class="rating">⭐ 4.7 · 2.3k</div>
+              <div class="price-time">₹250 for one · 20–30 min</div>
+            </div>
+            <button class="add-btn" type="button">
+              Add <span>+</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- card 2 -->
+      <article class="restaurant-card" data-category="burger">
+        <div class="restaurant-thumb">
+          <span>🍔</span>
+          <span class="badge">NEW</span>
+          <button class="favorite-btn" type="button">♡</button>
+        </div>
+        <div class="restaurant-body">
+          <div>
+            <div class="restaurant-name">Smash & Stack Burger Bar</div>
+            <div class="restaurant-meta">American · Fast Food · ₹</div>
+            <div class="restaurant-tags">
+              <span class="tag highlight">20% OFF today</span>
+              <span class="tag">Smash burgers</span>
+              <span class="tag">Fries combo</span>
+            </div>
+          </div>
+          <div class="restaurant-footer">
+            <div>
+              <div class="rating">⭐ 4.5 · 980</div>
+              <div class="price-time">₹180 for one · 18–25 min</div>
+            </div>
+            <button class="add-btn" type="button">
+              Add <span>+</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- card 3 -->
+      <article class="restaurant-card" data-category="healthy">
+        <div class="restaurant-thumb">
+          <span>🥗</span>
+          <span class="badge">PRO</span>
+          <button class="favorite-btn" type="button">♡</button>
+        </div>
+        <div class="restaurant-body">
+          <div>
+            <div class="restaurant-name">Green Bowl Salad Co.</div>
+            <div class="restaurant-meta">Healthy · Bowls · ₹₹</div>
+            <div class="restaurant-tags">
+              <span class="tag highlight">Protein rich</span>
+              <span class="tag">Keto options</span>
+              <span class="tag">Smoothies</span>
+            </div>
+          </div>
+          <div class="restaurant-footer">
+            <div>
+              <div class="rating">⭐ 4.8 · 1.2k</div>
+              <div class="price-time">₹220 for one · 22–32 min</div>
+            </div>
+            <button class="add-btn" type="button">
+              Add <span>+</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- card 4 -->
+      <article class="restaurant-card" data-category="dessert">
+        <div class="restaurant-thumb">
+          <span>🧁</span>
+          <span class="badge">TRENDING</span>
+          <button class="favorite-btn" type="button">♡</button>
+        </div>
+        <div class="restaurant-body">
+          <div>
+            <div class="restaurant-name">Sugar Cloud Desserts</div>
+            <div class="restaurant-meta">Desserts · Bakery · ₹₹</div>
+            <div class="restaurant-tags">
+              <span class="tag highlight">Cake jars</span>
+              <span class="tag">Brownies</span>
+              <span class="tag">Ice cream</span>
+            </div>
+          </div>
+          <div class="restaurant-footer">
+            <div>
+              <div class="rating">⭐ 4.6 · 640</div>
+              <div class="price-time">₹200 for one · 25–35 min</div>
+            </div>
+            <button class="add-btn" type="button">
+              Add <span>+</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- bottom navigation -->
+    <nav class="bottom-nav">
+      <div class="nav-item active">
+        <div class="nav-icon-wrap">🏠</div>
+        <span>Home</span>
+      </div>
+      <div class="nav-item">
+        <div class="nav-icon-wrap">🔍</div>
+        <span>Search</span>
+      </div>
+      <div class="nav-item">
+        <div class="nav-icon-wrap">🛒</div>
+        <span>Cart</span>
+      </div>
+      <div class="nav-item">
+        <div class="nav-icon-wrap">❤️</div>
+        <span>Favorites</span>
+      </div>
+      <div class="nav-item">
+        <div class="nav-icon-wrap">⚙️</div>
+        <span>Profile</span>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    // simple interactive touches
+
+    // Toggle favorite heart
+    document.querySelectorAll(".favorite-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const isActive = btn.classList.toggle("active");
+        btn.textContent = isActive ? "♥" : "♡";
+      });
+    });
+
+    // Category chip active state (UI only)
+    document.querySelectorAll(".chip-row .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document
+          .querySelectorAll(".chip-row .chip")
+          .forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+      });
+    });
+
+    // Bottom nav active state
+    document.querySelectorAll(".bottom-nav .nav-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        document
+          .querySelectorAll(".bottom-nav .nav-item")
+          .forEach((i) => i.classList.remove("active"));
+        item.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
